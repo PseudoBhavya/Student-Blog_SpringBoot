@@ -1,0 +1,85 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <div th:replace="~{fragments/header :: header}"></div>
+  <body>
+    <div class="container">
+      <h1 class="my-4">Create Student</h1>
+      <form th:action="@{/students}" th:object="${student}" method="post">
+        <div class="mb-3">
+          <label for="firstName" class="form-label">First Name:</label>
+          <input
+            type="text"
+            id="firstName"
+            class="form-control"
+            th:field="*{firstName}"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="lastName" class="form-label">Last Name:</label>
+          <input
+            type="text"
+            id="lastName"
+            class="form-control"
+            th:field="*{lastName}"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email:</label>
+          <input
+            type="text"
+            id="email"
+            class="form-control"
+            th:field="*{email}"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="dateOfBirth" class="form-label">Date of Birth:</label>
+          <input
+            type="date"
+            id="dateOfBirth"
+            class="form-control"
+            th:field="*{dateOfBirth}"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="gpa" class="form-label">GPA:</label>
+          <input type="text" id="gpa" class="form-control" th:field="*{gpa}" />
+        </div>
+        <div class="mb-3 form-check">
+          <input
+            type="checkbox"
+            id="enrolled"
+            class="form-check-input"
+            th:field="*{enrolled}"
+          />
+          <label for="enrolled" class="form-check-label">Enrolled</label>
+        </div>
+        <div class="mb-3">
+          <label for="enrollmentDate" class="form-label"
+            >Enrollment Date:</label
+          >
+          <input
+            type="datetime-local"
+            id="enrollmentDate"
+            class="form-control"
+            th:field="*{enrollmentDate}"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="graduationYear" class="form-label"
+            >Graduation Year:</label
+          >
+          <input
+            type="text"
+            id="graduationYear"
+            class="form-control"
+            th:field="*{graduationYear}"
+          />
+        </div>
+        <button type="submit" class="btn btn-success">
+          <i class="fa-solid fa-floppy-disk"></i> Save
+        </button>
+      </form>
+    </div>
+  </body>
+</html>
